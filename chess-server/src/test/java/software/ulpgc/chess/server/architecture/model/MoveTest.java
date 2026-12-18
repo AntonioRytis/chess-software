@@ -18,11 +18,16 @@ class MoveTest {
 
     @Test
     void promotesToQueenByDefault() {
-        assertEquals(PieceType.QUEEN, Move.of("e7", "e8").promotion());
+        assertEquals(Promotion.QUEEN, Move.of("e7", "e8").promotion());
     }
 
     @Test
     void keepsChosenPromotion() {
-        assertEquals(PieceType.KNIGHT, Move.of("e7", "e8", PieceType.KNIGHT).promotion());
+        assertEquals(Promotion.KNIGHT, Move.of("e7", "e8", Promotion.KNIGHT).promotion());
+    }
+
+    @Test
+    void promotionKnowsItsPieceType() {
+        assertEquals(PieceType.KNIGHT, Promotion.KNIGHT.pieceType());
     }
 }
