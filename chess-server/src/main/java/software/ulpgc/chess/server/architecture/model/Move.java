@@ -15,4 +15,12 @@ public record Move(Square from, Square to, Promotion promotion) {
     public static Move of(String from, String to, Promotion promotion) {
         return new Move(Square.of(from), Square.of(to), promotion);
     }
+
+    public int columnDelta() {
+        return to.column() - from.column();
+    }
+
+    public int rowDelta() {
+        return to.row() - from.row();
+    }
 }
