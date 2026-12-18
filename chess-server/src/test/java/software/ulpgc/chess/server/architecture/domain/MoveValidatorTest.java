@@ -31,4 +31,30 @@ class MoveValidatorTest {
 
         assertEquals("Regla de prueba", custom.firstViolation(new Game(), Move.of("e2", "e4")).orElseThrow());
     }
+
+    @Test
+    void knightCanJumpOverPieces() {
+        assertTrue(validator.firstViolation(new Game(), Move.of("g1", "f3")).isEmpty());
+    }
+
+    @Test
+    void rejectsMovesThatThePieceCannotDo() {
+        assertEquals("Esa pieza no puede moverse así",
+                validator.firstViolation(new Game(), Move.of("e2", "e5")).orElseThrow());
+    }
+
+    @Test
+    void rookCannotJumpOverPieces() {
+        assertEquals("Hay piezas en medio del camino",
+                validator.firstViolation(new Game(), Move.of("a1", "a3")).orElseThrow());
+    }
+
+    @Test
+    void bishopCanMoveWhenThePathIsClear() {
+        Game game = new Game();
+        game.play(Move.of("e2", "e4"));
+        game.play(Move.of("e7", "e5"));
+
+        assertTrue(validator.firstViolation(game, Move.of("f1", "c4")).isEmpty());
+    }
 }

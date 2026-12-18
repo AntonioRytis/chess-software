@@ -1,8 +1,6 @@
 package software.ulpgc.chess.server.architecture.domain;
 
-import software.ulpgc.chess.server.architecture.domain.rules.NoFriendlyCaptureRule;
-import software.ulpgc.chess.server.architecture.domain.rules.PieceExistsRule;
-import software.ulpgc.chess.server.architecture.domain.rules.TurnRule;
+import software.ulpgc.chess.server.architecture.domain.rules.*;
 import software.ulpgc.chess.server.architecture.model.Game;
 import software.ulpgc.chess.server.architecture.model.Move;
 
@@ -17,7 +15,12 @@ public class MoveValidator {
     }
 
     public static MoveValidator standard() {
-        return new MoveValidator(List.of(new PieceExistsRule(), new TurnRule(), new NoFriendlyCaptureRule()));
+        return new MoveValidator(List.of(
+                new PieceExistsRule(),
+                new TurnRule(),
+                new NoFriendlyCaptureRule(),
+                new PieceMovementRule(),
+                new PathClearRule()));
     }
 
     public Optional<String> firstViolation(Game game, Move move) {
