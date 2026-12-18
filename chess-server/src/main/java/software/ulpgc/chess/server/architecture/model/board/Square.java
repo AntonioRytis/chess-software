@@ -16,4 +16,8 @@ public record Square(int column, int row) {
     public String name() {
         return "" + (char) ('a' + column) + (row + 1);
     }
+
+    public boolean isLastRow() {
+        return row == 0 || row == 7;
+    }
 }

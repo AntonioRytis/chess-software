@@ -29,6 +29,7 @@ public class Game {
     public void play(Move move) {
         if (capturesKing(move)) winner = turn;
         board = board.move(move.from(), move.to());
+        if (promotes(move)) board = board.place(move.to(), new Piece(turn, move.promotion().pieceType()));
         moves.add(move);
         turn = turn.opposite();
     }
@@ -37,5 +38,9 @@ public class Game {
 
     private boolean capturesKing(Move move) {
         return board.pieceAt(move.to()).map(piece -> piece.is(PieceType.KING)).orElse(false);
+    }
+
+    private boolean promotes(Move move) {
+        return move.to().isLastRow() && board.pieceAt(move.to()).map(piece -> piece.is(PieceType.PAWN)).orElse(false);
     }
 }

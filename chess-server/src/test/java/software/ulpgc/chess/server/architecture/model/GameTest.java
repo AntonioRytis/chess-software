@@ -44,4 +44,22 @@ class GameTest {
 
         assertEquals(Color.BLACK, game.winner().orElseThrow());
     }
+
+    @Test
+    void pawnPromotesToQueenByDefault() {
+        Game game = new Game(new Board(Map.of(Square.of("e7"), Piece.white(PieceType.PAWN))));
+
+        game.play(Move.of("e7", "e8"));
+
+        assertEquals(Piece.white(PieceType.QUEEN), game.board().pieceAt(Square.of("e8")).orElseThrow());
+    }
+
+    @Test
+    void pawnPromotesToTheChosenPiece() {
+        Game game = new Game(new Board(Map.of(Square.of("e7"), Piece.white(PieceType.PAWN))));
+
+        game.play(Move.of("e7", "e8", Promotion.KNIGHT));
+
+        assertEquals(Piece.white(PieceType.KNIGHT), game.board().pieceAt(Square.of("e8")).orElseThrow());
+    }
 }

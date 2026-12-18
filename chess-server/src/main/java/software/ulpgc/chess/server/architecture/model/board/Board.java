@@ -34,4 +34,10 @@ public record Board(Map<Square, Piece> pieces) {
         next.put(to, next.remove(from));
         return new Board(next);
     }
+
+    public Board place(Square square, Piece piece) {
+        Map<Square, Piece> next = new HashMap<>(pieces);
+        next.put(square, piece);
+        return new Board(next);
+    }
 }
