@@ -34,7 +34,7 @@ class SqliteRoomReader {
                 return rooms;
             }
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo leer la base de datos", e);
+            throw new StorageException("No se pudo leer la base de datos", e);
         }
     }
 

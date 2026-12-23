@@ -27,7 +27,7 @@ public class SqliteRoomStore implements RoomStore {
             SqliteSchema.create(connection);
             return new SqliteRoomStore(connection);
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo abrir la base de datos " + file.getPath(), e);
+            throw new StorageException("No se pudo abrir la base de datos " + file.getPath(), e);
         }
     }
 
@@ -45,7 +45,7 @@ public class SqliteRoomStore implements RoomStore {
         try {
             connection.close();
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo cerrar la base de datos", e);
+            throw new StorageException("No se pudo cerrar la base de datos", e);
         }
     }
 }

@@ -34,7 +34,7 @@ class SqliteRoomWriter {
             statement.setString(7, Instant.now().toString());
             statement.executeUpdate();
         } catch (SQLException e) {
-            throw new IllegalStateException("No se pudo guardar la sala " + room.code(), e);
+            throw new StorageException("No se pudo guardar la sala " + room.code(), e);
         }
     }
 

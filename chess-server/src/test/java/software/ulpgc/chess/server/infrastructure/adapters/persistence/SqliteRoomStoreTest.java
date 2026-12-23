@@ -93,7 +93,7 @@ class SqliteRoomStoreTest {
 
     @Test
     void failsWithAClearErrorWhenTheDatabaseCannotBeOpened() {
-        assertThrows(IllegalStateException.class,
+        assertThrows(StorageException.class,
                 () -> SqliteRoomStore.createWith(folder.resolve("no/existe/chess.db").toFile()));
     }
 }
