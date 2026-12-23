@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
-public interface RoomStore {
+public interface RoomStore extends AutoCloseable {
     void save(Room room);
 
     Optional<Room> find(String code);
@@ -18,4 +18,7 @@ public interface RoomStore {
         String normalized = code.trim().toUpperCase();
         return find(normalized).orElseThrow(() -> new NoSuchElementException("Sala no encontrada: " + normalized));
     }
+
+    @Override
+    default void close() {}
 }
