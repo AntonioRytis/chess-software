@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class PieceMovementRule implements Rule {
-    private final Map<PieceType, Movement> movements = new EnumMap<>(Map.of(
+    private final Map<PieceType, PieceMovement> movements = new EnumMap<>(Map.of(
             PieceType.PAWN, new PawnMovement(),
             PieceType.KNIGHT, new KnightMovement(),
             PieceType.BISHOP, new BishopMovement(),

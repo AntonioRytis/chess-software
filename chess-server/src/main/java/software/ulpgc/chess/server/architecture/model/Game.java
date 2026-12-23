@@ -3,18 +3,23 @@ package software.ulpgc.chess.server.architecture.model;
 import software.ulpgc.chess.server.architecture.model.board.*;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
-public class Game {
+public class Game implements Iterable<Board> {
     private final List<Move> moves = new ArrayList<>();
+    private final Board start;
     private Board board;
     private Color turn = Color.WHITE;
     private Color winner;
 
     public Game() { this(Board.initial()); }
 
-    public Game(Board board) { this.board = board; }
+    public Game(Board start) {
+        this.start = start;
+        this.board = start;
+    }
 
     public Board board() { return board; }
 
@@ -26,21 +31,18 @@ public class Game {
 
     public boolean isOver() { return winner != null; }
 
-    public void play(Move move) {
-        if (capturesKing(move)) winner = turn;
+    public Game play(Move move) {
+        if (board.has(move.to(), PieceType.KING)) winner = turn;
         board = board.move(move.from(), move.to());
-        if (promotes(move)) board = board.place(move.to(), new Piece(turn, move.promotion().pieceType()));
+        if (move.to().isLastRow() && board.has(move.to(), PieceType.PAWN))
+            board = board.place(move.to(), new Piece(turn, move.promotion().pieceType()));
         moves.add(move);
         turn = turn.opposite();
+        return this;
     }
 
     public void resign(Color color) { winner = color.opposite(); }
 
-    private boolean capturesKing(Move move) {
-        return board.pieceAt(move.to()).map(piece -> piece.is(PieceType.KING)).orElse(false);
-    }
-
-    private boolean promotes(Move move) {
-        return move.to().isLastRow() && board.pieceAt(move.to()).map(piece -> piece.is(PieceType.PAWN)).orElse(false);
-    }
+    @Override
+    public Iterator<Board> iterator() { return new GameReplay(start, moves()); }
 }

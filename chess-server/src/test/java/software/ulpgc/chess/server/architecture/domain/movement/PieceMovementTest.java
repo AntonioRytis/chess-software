@@ -11,13 +11,13 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MovementTest {
+class PieceMovementTest {
 
     private final Board initial = Board.initial();
 
     @Test
     void knightMovesInL() {
-        Movement knight = new KnightMovement();
+        PieceMovement knight = new KnightMovement();
 
         assertTrue(knight.allows(initial, Move.of("g1", "f3")));
         assertTrue(knight.allows(initial, Move.of("d4", "e6")));
@@ -26,7 +26,7 @@ class MovementTest {
 
     @Test
     void kingMovesOneSquare() {
-        Movement king = new KingMovement();
+        PieceMovement king = new KingMovement();
 
         assertTrue(king.allows(initial, Move.of("e4", "e5")));
         assertTrue(king.allows(initial, Move.of("e4", "f5")));
@@ -35,7 +35,7 @@ class MovementTest {
 
     @Test
     void rookMovesInStraightLine() {
-        Movement rook = new RookMovement();
+        PieceMovement rook = new RookMovement();
 
         assertTrue(rook.allows(initial, Move.of("a1", "a5")));
         assertTrue(rook.allows(initial, Move.of("a1", "h1")));
@@ -44,7 +44,7 @@ class MovementTest {
 
     @Test
     void bishopMovesInDiagonal() {
-        Movement bishop = new BishopMovement();
+        PieceMovement bishop = new BishopMovement();
 
         assertTrue(bishop.allows(initial, Move.of("c1", "f4")));
         assertFalse(bishop.allows(initial, Move.of("c1", "c4")));
@@ -52,7 +52,7 @@ class MovementTest {
 
     @Test
     void queenMovesInStraightLineOrDiagonal() {
-        Movement queen = new QueenMovement();
+        PieceMovement queen = new QueenMovement();
 
         assertTrue(queen.allows(initial, Move.of("d1", "d5")));
         assertTrue(queen.allows(initial, Move.of("d1", "h5")));
@@ -61,7 +61,7 @@ class MovementTest {
 
     @Test
     void pawnMovesForwardOneOrTwoFromStart() {
-        Movement pawn = new PawnMovement();
+        PieceMovement pawn = new PawnMovement();
 
         assertTrue(pawn.allows(initial, Move.of("e2", "e3")));
         assertTrue(pawn.allows(initial, Move.of("e2", "e4")));
@@ -71,7 +71,7 @@ class MovementTest {
 
     @Test
     void pawnCapturesOnlyInDiagonal() {
-        Movement pawn = new PawnMovement();
+        PieceMovement pawn = new PawnMovement();
         Board board = new Board(Map.of(
                 Square.of("e4"), Piece.white(PieceType.PAWN),
                 Square.of("d5"), Piece.black(PieceType.PAWN),

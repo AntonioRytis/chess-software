@@ -29,6 +29,10 @@ public record Board(Map<Square, Piece> pieces) {
         return Optional.ofNullable(pieces.get(square));
     }
 
+    public boolean has(Square square, PieceType type) {
+        return pieceAt(square).map(piece -> piece.is(type)).orElse(false);
+    }
+
     public Board move(Square from, Square to) {
         Map<Square, Piece> next = new HashMap<>(pieces);
         next.put(to, next.remove(from));

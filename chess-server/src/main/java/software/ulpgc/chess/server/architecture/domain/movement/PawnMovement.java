@@ -5,7 +5,7 @@ import software.ulpgc.chess.server.architecture.model.board.Board;
 import software.ulpgc.chess.server.architecture.model.board.Color;
 import software.ulpgc.chess.server.architecture.model.board.Square;
 
-public class PawnMovement implements Movement {
+public class PawnMovement implements PieceMovement {
 
     @Override
     public boolean allows(Board board, Move move) {

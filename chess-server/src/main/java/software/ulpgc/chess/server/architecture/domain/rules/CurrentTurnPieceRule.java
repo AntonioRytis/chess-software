@@ -6,7 +6,7 @@ import software.ulpgc.chess.server.architecture.model.Move;
 
 import java.util.Optional;
 
-public class TurnRule implements Rule {
+public class CurrentTurnPieceRule implements Rule {
 
     @Override
     public Optional<String> violation(Game game, Move move) {

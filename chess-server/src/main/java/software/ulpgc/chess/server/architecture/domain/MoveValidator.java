@@ -17,7 +17,7 @@ public class MoveValidator {
     public static MoveValidator standard() {
         return new MoveValidator(List.of(
                 new PieceExistsRule(),
-                new TurnRule(),
+                new CurrentTurnPieceRule(),
                 new NoFriendlyCaptureRule(),
                 new PieceMovementRule(),
                 new PathClearRule()));

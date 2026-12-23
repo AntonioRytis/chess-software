@@ -6,9 +6,9 @@ import software.ulpgc.chess.server.architecture.model.Move;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class TurnRuleTest {
+class CurrentTurnPieceRuleTest {
 
-    private final TurnRule rule = new TurnRule();
+    private final CurrentTurnPieceRule rule = new CurrentTurnPieceRule();
 
     @Test
     void whiteCanMoveWhitePiecesOnItsTurn() {
