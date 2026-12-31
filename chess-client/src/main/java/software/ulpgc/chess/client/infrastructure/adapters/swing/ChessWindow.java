@@ -24,6 +24,7 @@ public class ChessWindow extends JFrame {
         current.addListener(board);
         current.addListener(status);
         current.addListener(moves);
+        current.addListener(new WindowTitle(this, controller));
         current.addListener(room -> board.highlight(controller.selected()));
         placeComponents(new RoomActions(controller), status, moves);
         new Timer(REFRESH_MILLIS, e -> controller.refresh()).start();
