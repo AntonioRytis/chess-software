@@ -24,6 +24,7 @@ public class RoomActions extends JPanel {
         add(new JLabel("Código:"));
         add(codeField);
         add(button("Unirse", () -> controller.join(new Seat(code(), player()))));
+        add(button("Ver", () -> controller.watch(code())));
         add(button("Rendirse", controller::resign));
     }
 

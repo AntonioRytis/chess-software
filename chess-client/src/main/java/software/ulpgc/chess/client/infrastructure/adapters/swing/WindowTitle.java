@@ -16,7 +16,9 @@ public class WindowTitle implements RoomListener {
 
     @Override
     public void roomChanged(RoomState room) {
-        controller.seat().ifPresent(seat -> window.setTitle("Ajedrez · " + seat.player() + " con " + colorName(room, seat.player())));
+        window.setTitle(controller.seat()
+                .map(seat -> "Ajedrez · " + seat.player() + " con " + colorName(room, seat.player()))
+                .orElse("Ajedrez · viendo la sala " + room.code()));
     }
 
     private static String colorName(RoomState room, String player) {
