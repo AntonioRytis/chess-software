@@ -43,9 +43,12 @@ class RoomTest {
     }
 
     @Test
-    void cannotJoinTwice() {
+    void playerInTheRoomCanJoinAgainToComeBack() {
         Room room = new Room("K7F2", ana, Color.WHITE);
+        room.join(luis);
+        room.join(ana);
 
-        assertThrows(IllegalStateException.class, () -> room.join(ana));
+        assertEquals(Color.WHITE, room.colorOf(ana).orElseThrow());
+        assertEquals(GameStatus.IN_PROGRESS, room.status());
     }
 }

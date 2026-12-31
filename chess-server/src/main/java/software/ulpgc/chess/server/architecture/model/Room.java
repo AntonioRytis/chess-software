@@ -28,8 +28,8 @@ public class Room {
     }
 
     public void join(Player player) {
+        if (players.containsValue(player)) return;
         if (players.size() == 2) throw new IllegalStateException("La sala está completa");
-        if (players.containsValue(player)) throw new IllegalStateException("Ya estás en esta sala");
         Color free = players.containsKey(Color.WHITE) ? Color.BLACK : Color.WHITE;
         players.put(free, player);
     }
