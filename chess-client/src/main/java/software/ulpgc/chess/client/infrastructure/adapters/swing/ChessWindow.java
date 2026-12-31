@@ -12,22 +12,24 @@ public class ChessWindow extends JFrame {
     private static final int REFRESH_MILLIS = 2000;
     private final CurrentRoom current = new CurrentRoom();
     private final BoardPanel board = new BoardPanel(this::squareClicked);
-    private final GameController controller;
+    private final GameController game;
+    private final MoveController moveController;
 
     public ChessWindow(ChessService service) {
         super("Ajedrez · chess-software");
-        this.controller = new GameController(service, current);
+        this.game = new GameController(service, current);
+        this.moveController = new MoveController(service, current, game);
         StatusLabel status = new StatusLabel();
         MovesPanel moves = new MovesPanel();
-        current.addListener(room -> controller.seat()
-                .flatMap(seat -> room.colorOf(seat.player())).ifPresent(board::orientFor));
+        current.addListener(room -> board.orientFor(game.seat()
+                .flatMap(seat -> room.colorOf(seat.player())).orElse("WHITE")));
         current.addListener(board);
         current.addListener(status);
         current.addListener(moves);
-        current.addListener(new WindowTitle(this, controller));
-        current.addListener(room -> board.highlight(controller.selected()));
-        placeComponents(new RoomActions(controller), status, moves);
-        new Timer(REFRESH_MILLIS, e -> controller.refresh()).start();
+        current.addListener(new WindowTitle(this, game));
+        current.addListener(room -> board.highlight(moveController.selected()));
+        placeComponents(new RoomActions(game), status, moves);
+        new Timer(REFRESH_MILLIS, e -> game.refresh()).start();
     }
 
     private void placeComponents(RoomActions actions, StatusLabel status, MovesPanel moves) {
@@ -43,7 +45,7 @@ public class ChessWindow extends JFrame {
     }
 
     private void squareClicked(String square) {
-        controller.click(square);
-        board.highlight(controller.selected());
+        moveController.click(square);
+        board.highlight(moveController.selected());
     }
 }

@@ -11,7 +11,6 @@ public class GameController {
     private final ChessService service;
     private final CurrentRoom current;
     private final RoomUpdater updater;
-    private final MoveSelector selector = new MoveSelector();
     private Seat seat;
 
     public GameController(ChessService service, CurrentRoom current) {
@@ -34,16 +33,6 @@ public class GameController {
 
     public void refresh() {
         if (seat != null) updater.updateQuietly(() -> service.room(seat.roomCode()));
-    }
-
-    public void click(String square) {
-        if (seat == null) return;
-        current.state().ifPresent(room -> selector.click(square)
-                .ifPresent(move -> updater.update(() -> service.move(seat, PromotionDialog.complete(move, room)))));
-    }
-
-    public String selected() {
-        return selector.selected().orElse("");
     }
 
     public Optional<Seat> seat() {
