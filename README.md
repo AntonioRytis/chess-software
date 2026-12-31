@@ -35,7 +35,7 @@ infrastructure/
 
 El modelo y las reglas no saben que existe HTTP ni SQLite. Las operaciones trabajan con los puertos (interfaces), y gracias a eso en los tests uso un `InMemoryRoomStore` que guarda las salas en memoria, sin necesitar una base de datos.
 
-En el **cliente** he aplicado una hexagonal más ligera. El cliente no tiene reglas ni casos de uso, porque eso ya lo hace el servidor, así que no tenía sentido repetirlo. Se queda en esto:
+En el **cliente** he aplicado una hexagonal más ligera. Las reglas y los casos de uso ya están en el servidor, así que el cliente no los necesita: solo enseña el tablero y manda las peticiones. Por eso se queda en esto:
 
 ```
 architecture/
@@ -159,7 +159,7 @@ Todas las consultas van con `PreparedStatement` y parámetros `?`, para que nadi
 
 ## Lo que he añadido por mi cuenta
 
-Partí del ejemplo que dio el profesor, pero quería que el proyecto tuviera cosas propias:
+Partí de los ejemplos que vimos en clase y les añadí estas cosas:
 
 - **Códigos de sala** de 4 caracteres en los que no hay letras que se confundan entre sí, como la O y el 0 o la I y el 1.
 - **Elegir color o sortearlo** al crear la sala, como hacen a veces los jugadores profesionales antes de empezar.
